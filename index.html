@@ -529,17 +529,13 @@
                 </p>
               </form>
 
-              <!-- ====== ВИДЖЕТ OPENSOLAR С КНОПКОЙ (ИСПРАВЛЕННЫЙ) ====== -->
+              <!-- ====== ВИДЖЕТ OPENSOLAR (только скрипт) ====== -->
               <div class="mt-8 border-t border-gray-100 pt-8">
                 <p class="mb-3 text-sm font-semibold text-ink-700">
                   Or design your system live with OpenSolar
                 </p>
                 <div id="opensolar-widget" class="min-h-[120px] rounded-2xl bg-sky-50 p-6 text-center ring-1 ring-sky-100">
-                  <button onclick="window.opensolar_lead_capture.open()" 
-                          class="bg-solar-400 hover:bg-solar-300 text-ink-900 font-bold py-4 px-8 rounded-full shadow-warm transition-all text-lg">
-                    🚀 Рассчитать экономию через OpenSolar
-                  </button>
-                  <p class="text-sm text-ink-500 mt-3">Нажмите — откроется форма для точного расчёта</p>
+                  <script id="opensolar_lead_capture" type="text/javascript" src="https://api.opensolar.com/api/lead_capture_widget/345e23c20f9d484fbde4a98efd12187c"></script>
                 </div>
                 <p class="mt-3 text-xs leading-relaxed text-ink-500">
                   This calculation is for educational purposes only. Final
@@ -641,12 +637,5 @@
         });
       })();
     </script>
-
-    <!-- ============ OPENSOLAR WIDGET SCRIPT ============ -->
-    <script
-      id="opensolar_lead_capture"
-      type="text/javascript"
-      src="https://api.opensolar.com/api/lead_capture_widget/345e23c20f9d484fbde4a98efd12187c"
-    ></script>
   </body>
 </html>
