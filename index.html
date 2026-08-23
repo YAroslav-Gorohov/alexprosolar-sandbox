@@ -530,19 +530,41 @@
               </form>
 
               <!-- ====== ВИДЖЕТ OPENSOLAR (только скрипт) ====== -->
-              <div class="mt-8 border-t border-gray-100 pt-8">
-                <p class="mb-3 text-sm font-semibold text-ink-700">
-                  Or design your system live with OpenSolar
-                </p>
-                <div id="opensolar-widget" class="min-h-[120px] rounded-2xl bg-sky-50 p-6 text-center ring-1 ring-sky-100">
-                  <script id="opensolar_lead_capture" type="text/javascript" src="https://api.opensolar.com/api/lead_capture_widget/345e23c20f9d484fbde4a98efd12187c"></script>
-                </div>
-                <p class="mt-3 text-xs leading-relaxed text-ink-500">
-                  This calculation is for educational purposes only. Final
-                  pricing and system design are subject to a site survey by an
-                  Evolution Solar Energy engineer.
-                </p>
-              </div>
+             <div id="opensolar-widget" class="min-h-[120px] rounded-2xl bg-sky-50 p-6 text-center ring-1 ring-sky-100">
+  <script id="opensolar_lead_capture" type="text/javascript" src="https://api.opensolar.com/api/lead_capture_widget/345e23c20f9d484fbde4a98efd12187c"></script>
+  
+  <button onclick="tryOpenSolar()" 
+          class="bg-solar-400 hover:bg-solar-300 text-ink-900 font-bold py-4 px-8 rounded-full shadow-warm transition-all text-lg">
+    🚀 Рассчитать экономию через OpenSolar
+  </button>
+  <p class="text-sm text-ink-500 mt-3">Нажмите — откроется форма для точного расчёта</p>
+  <div id="opensolar-fallback" class="mt-4 hidden">
+    <p class="text-sm text-ink-600">
+      Если форма не открылась, 
+      <a href="https://app.opensolar.com/" target="_blank" class="text-sky-600 underline">откройте калькулятор вручную</a>.
+    </p>
+  </div>
+</div>
+
+<script>
+function tryOpenSolar() {
+  var w = window.opensolar_lead_capture;
+  if (!w) {
+    document.getElementById('opensolar-fallback').classList.remove('hidden');
+    return;
+  }
+  // Пробуем разные методы
+  var methods = ['open', 'show', 'launch', 'display', 'openWidget'];
+  for (var i = 0; i < methods.length; i++) {
+    if (typeof w[methods[i]] === 'function') {
+      w[methods[i]]();
+      return;
+    }
+  }
+  // Если ничего не сработало — показываем ссылку
+  document.getElementById('opensolar-fallback').classList.remove('hidden');
+}
+</script>
               <!-- ======================================================== -->
             </div>
           </div>
