@@ -162,7 +162,7 @@
 
         <div class="relative mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-20 lg:py-24">
           <div class="grid items-center gap-10 lg:grid-cols-2">
-            <!-- Photo (dominant) — ЗАМЕНЕНО на фото Алекса -->
+            <!-- Photo (dominant) — ФОТО АЛЕКСА -->
             <div class="order-1 lg:order-2">
               <div class="relative mx-auto max-w-sm lg:max-w-md">
                 <div class="absolute inset-0 -rotate-3 rounded-[2rem] bg-solar-400/30"></div>
@@ -529,14 +529,17 @@
                 </p>
               </form>
 
-              <!-- OpenSolar widget — ИСПРАВЛЕНО -->
+              <!-- ====== ВИДЖЕТ OPENSOLAR С КНОПКОЙ (ИСПРАВЛЕННЫЙ) ====== -->
               <div class="mt-8 border-t border-gray-100 pt-8">
                 <p class="mb-3 text-sm font-semibold text-ink-700">
                   Or design your system live with OpenSolar
                 </p>
-                <div id="opensolar-widget" class="min-h-[200px] rounded-2xl bg-sky-50 p-6 text-center ring-1 ring-sky-100">
-                  <!-- Здесь будет встроен виджет OpenSolar через скрипт ниже -->
-                  <p class="text-sm text-ink-500" id="widget-loading">Loading OpenSolar calculator...</p>
+                <div id="opensolar-widget" class="min-h-[120px] rounded-2xl bg-sky-50 p-6 text-center ring-1 ring-sky-100">
+                  <button onclick="window.opensolar_lead_capture.open()" 
+                          class="bg-solar-400 hover:bg-solar-300 text-ink-900 font-bold py-4 px-8 rounded-full shadow-warm transition-all text-lg">
+                    🚀 Рассчитать экономию через OpenSolar
+                  </button>
+                  <p class="text-sm text-ink-500 mt-3">Нажмите — откроется форма для точного расчёта</p>
                 </div>
                 <p class="mt-3 text-xs leading-relaxed text-ink-500">
                   This calculation is for educational purposes only. Final
@@ -544,6 +547,7 @@
                   Evolution Solar Energy engineer.
                 </p>
               </div>
+              <!-- ======================================================== -->
             </div>
           </div>
         </div>
@@ -638,30 +642,11 @@
       })();
     </script>
 
-    <!-- OpenSolar lead capture widget — ИСПРАВЛЕНО -->
+    <!-- ============ OPENSOLAR WIDGET SCRIPT ============ -->
     <script
       id="opensolar_lead_capture"
       type="text/javascript"
       src="https://api.opensolar.com/api/lead_capture_widget/345e23c20f9d484fbde4a98efd12187c"
     ></script>
-    <!-- Дополнительный скрипт, чтобы виджет появился в контейнере -->
-    <script>
-      (function() {
-        // Ждём, пока скрипт OpenSolar загрузится и создаст виджет
-        // Если он сам вставляет себя в body, мы переместим его в нужный контейнер
-        // Или просто покажем сообщение, что виджет загружен
-        var widgetContainer = document.getElementById('opensolar-widget');
-        if (widgetContainer) {
-          // Убираем текст "Loading..." через 2 секунды, если виджет не появился
-          setTimeout(function() {
-            var loading = document.getElementById('widget-loading');
-            if (loading) {
-              loading.textContent = 'OpenSolar calculator loaded. Please refresh if not visible.';
-              loading.className = 'text-sm text-ink-500';
-            }
-          }, 3000);
-        }
-      })();
-    </script>
   </body>
 </html>
