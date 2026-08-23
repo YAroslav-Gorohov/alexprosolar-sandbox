@@ -530,14 +530,19 @@
               </form>
 
               <!-- ====== ВИДЖЕТ OPENSOLAR (только скрипт) ====== -->
-             <div id="opensolar-widget" class="min-h-[120px] rounded-2xl bg-sky-50 p-6 text-center ring-1 ring-sky-100">
+            <div id="opensolar-widget" class="min-h-[120px] rounded-2xl bg-sky-50 p-6 text-center ring-1 ring-sky-100">
+  <!-- Скрипт от разработчиков -->
   <script id="opensolar_lead_capture" type="text/javascript" src="https://api.opensolar.com/api/lead_capture_widget/345e23c20f9d484fbde4a98efd12187c"></script>
   
+  <!-- Кнопка-триггер -->
   <button onclick="tryOpenSolar()" 
           class="bg-solar-400 hover:bg-solar-300 text-ink-900 font-bold py-4 px-8 rounded-full shadow-warm transition-all text-lg">
     🚀 Рассчитать экономию через OpenSolar
   </button>
+  
   <p class="text-sm text-ink-500 mt-3">Нажмите — откроется форма для точного расчёта</p>
+  
+  <!-- Запасной вариант, если виджет не открывается -->
   <div id="opensolar-fallback" class="mt-4 hidden">
     <p class="text-sm text-ink-600">
       Если форма не открылась, 
@@ -553,7 +558,7 @@ function tryOpenSolar() {
     document.getElementById('opensolar-fallback').classList.remove('hidden');
     return;
   }
-  // Пробуем разные методы
+  // Пробуем методы, которые могут быть
   var methods = ['open', 'show', 'launch', 'display', 'openWidget'];
   for (var i = 0; i < methods.length; i++) {
     if (typeof w[methods[i]] === 'function') {
